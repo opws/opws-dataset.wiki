@@ -1,6 +1,6 @@
 This is a guide toward putting together the most complete profile for a site possible. Each of these steps can be skipped if not applicable or straightforward, obviously.
 
-The wording in this assumes you've already got a pretty good feel for what profiles normally look like by looking at the other YAML files in https://github.com/opensets/domainprofiles/tree/master/profiles - it's not a complete introduction to everything. When in doubt, look for an example in the existing profiles.
+The wording in this assumes you've already got a pretty good feel for what profiles normally look like by looking at the other YAML files in https://github.com/opensets/domainprofiles/tree/master/profiles - it's not a complete introduction to everything. When in doubt, [consult the canonical documentation](https://github.com/opensets/domainprofiles/blob/master/docs/fields.md), and look for examples in the existing profiles.
 
 ## Getting started
 
