@@ -1,1 +1,1 @@
-Welcome to the domainprofiles wiki!
+The domainprofiles project wiki contains soft guidelines about the project, such as the [[Style Guide]].
