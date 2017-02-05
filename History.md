@@ -20,7 +20,7 @@ Travis CI integration is introduced alongside the tests, and changes [start bein
 
 The [first issue](https://github.com/opws/domainprofiles/issues/2) on the project is filed, kicking off the first [major refactor for consistency and extensibility](https://github.com/opws/domainprofiles/commit/6c4aec2f22bf5efdc29720a7c8a574686962d72c).
 
-The "yaml" directory is [renamed "profiles"](https://github.com/opws/domainprofiles/commit/fb8a6740da661231a736f9777c45253a75e342a2), because `"yaml" is redundant and not descriptive of the content`.
+The "yaml" directory containing all profiles is [renamed "profiles"](https://github.com/opws/domainprofiles/commit/fb8a6740da661231a736f9777c45253a75e342a2), because `"yaml" is redundant and not descriptive of the content`.
 
 The CONTRIBUTING.md [is added](https://github.com/opws/domainprofiles/commit/edbf6ce3203096d5fa842785a0bbed453ac0eb78), along with an update to the documentation to make it more closely reflect the new profile structure.
 
@@ -64,24 +64,83 @@ The `reviewed` field [is introduced](https://github.com/opws/domainprofiles/comm
 
 The versioning scheme is laid out in [issue #7](https://github.com/opws/domainprofiles/issues/7), and the content policy is described by [issue #9](https://github.com/opws/domainprofiles/issues/9).
 
-The topic of localization is broached with [issue #12](https://github.com/opws/domainprofiles/issues/12).
+[Issue #10](https://github.com/opws/domainprofiles/issues/10) is opened to discuss documenting login persistence.
+
+The topic of localizing profiles is broached with [issue #12](https://github.com/opws/domainprofiles/issues/12).
 
 A first design for a planned API is laid out with [issue #13](https://github.com/opws/domainprofiles/issues/13).
 
 ## April 2015
 
-Usability fields are [split into objects](https://github.com/opws/domainprofiles/issues/15) instead of being clumsy token strings.
-
 The awkward field `password.reset.token.reset`, and its accompanying stopgap documentation, [is removed](https://github.com/opws/domainprofiles/commit/15e799514878e4c5999bb4d82dc03d6835503962).
 
 [Issue #19](https://github.com/opws/domainprofiles/issues/19) is opened, calling for a review of all existing profiles. It turns out that this is really difficult, and it's still *far* from done.
+
+Three more issues discussing prospective field extensions [are opened](https://github.com/opws/domainprofiles/issues?utf8=%E2%9C%93&q=is%3Aissue%20label%3A%22new%20fields%22%20created%3A2015-04).
 
 ## June 2015
 
 The MIT license that the repo was initialized with (almost reflexively) is [replaced with the more-properly-suited Open Database License](https://github.com/opws/domainprofiles/commit/c797c35dbcc9731ae8c3c879b0e05cd554910709).
 
-Fields for session invalidation [are added](https://github.com/opws/domainprofiles/commit/f59e648e211021888c50d5337a79a482f270e529).
+Travis CI is [replaced with Circle CI](https://github.com/opws/domainprofiles/commit/7b06d66f3b27ee62352847e3bc9ef85c9bd1dc22).
 
-## And more...
+Fields for session invalidation on password *change* [are added](https://github.com/opws/domainprofiles/commit/f59e648e211021888c50d5337a79a482f270e529).
 
-*It's three in the morning right now, so I'm going to cut this here and document the rest after I wake up tomorrow.*
+Usability fields are [split into objects](https://github.com/opws/domainprofiles/commit/41c0f48b9799d44558c6a9ce54e298c25e95e109), closing [issue #15](https://github.com/opws/domainprofiles/issues/15) from April.
+
+Third-party login providers are [moved from `login.thirdparty` to `thirdparty.auth.providers`](https://github.com/opws/domainprofiles/commit/825a943c3fc4f9aa89de19a2c13f73d29a082a26), per [issue #31](https://github.com/opws/domainprofiles/issues/31).
+
+An issue is opened [calling for use cases](https://github.com/opws/domainprofiles/issues/50) to guide the schema going forward.
+
+[Many other issues are opened](https://github.com/opws/domainprofiles/issues?utf8=%E2%9C%93&q=is%3Aissue%20created%3A2015-06), ranging in their concerns from profile fields to better tooling.
+
+## January 2016
+
+GitHub having introduced [protected branches](https://github.com/blog/2051-protected-branches-and-required-status-checks) in September 2015, the `master` branch is officially given "protected" status, will all future changes having to pass through CI in a pull request first.
+
+Work begins on making profiles more clean-cut, less hairy:
+
+- For simplicity, profiles are [moved out of their public-suffix directories](https://github.com/opws/domainprofiles/commit/25f2ff82c2573f0b37b1ec47a62f930300621999) and into the main `profiles` directory, with the full domain in the file name, [as originally suggested in June](https://github.com/opws/domainprofiles/issues/44).
+- The poorly-documented `profile.fields`, only used in one profile, [is dropped](https://github.com/opws/domainprofiles/commit/924fc056cb16079db6d2e9577cc9243148552cb3) until it can get some proper thought and attention (see [issue #6](https://github.com/opws/domainprofiles/issues/6)).
+- The `platform` field is dropped (along with its accompanying platform-profiles), under similar reasoning (see [issue #5](https://github.com/opws/domainprofiles/issues/5)).
+- The `https` field documenting HTTPS support is [also dropped](https://github.com/opws/domainprofiles/commit/93aaeb2d97fe08914ecbd44b48ea99d0491579f9), as there are tools that can give better automated analysis on-demand.
+
+## February 2016
+
+The template in CONTRIBUTING.md [gains a `reviewed.date` example](https://github.com/opws/domainprofiles/commit/42b23509b488a1624ff2a9a1c87cc625d04002c9), replacing the now-removed `https` field.
+
+Fields for session invalidation on password *reset* [are added](https://github.com/opws/domainprofiles/commit/42b23509b488a1624ff2a9a1c87cc625d04002c9), and the values for password *change* are [accordingly tweaked to match](https://github.com/opws/domainprofiles/commit/d0addf4bd633515dc5e26a4cb1afd2c3131ea271) (with the "yes" value changing to the more-descriptive "own").
+
+For consistency, [email usability is changed to "single" and "double"](https://github.com/opws/domainprofiles/issues/65) instead of "once" and "twice".
+
+A number of small details in password reset are encapsulated in the `password.reset.steps` structure described in [issue #70](https://github.com/opws/domainprofiles/issues/70). Extensions to this design continue for months, eventually expanding into issue #120 in May.
+
+## March 2016
+
+[Three more issues](https://github.com/opws/domainprofiles/issues?utf8=%E2%9C%93&q=is%3Aissue%20label%3A%22new%20fields%22%20created%3A2016-03) proposing new fields are opened.
+
+[Issue #100, "Roadmap"](https://github.com/opws/domainprofiles/issues/100), is opened, calling for the creation of this very history document (among other things).
+
+## April 2016
+
+The `name` field is added to testing to be [required on all profiles](https://github.com/opws/domainprofiles/commit/43959e4d71263fe1dcfb636035d65dd36d3c7372).
+
+## May 2016
+
+[GitHub having introduced merge squashing as a feature for pull requests at the beginning of April](https://github.com/blog/2141-squash-your-commits), this is changed to be the new default for merging to `master` (with merge commits being disabled).
+
+A proposal to [basically convert `password.reset` into a structure resembling `password.reset.steps` (issue #120)](https://github.com/opws/domainprofiles/issues/120) is introduced. This consumes most thinking about structuring password reset profiling for the rest of the year.
+
+## November 2016
+
+The increasingly-hairy list-of-arbitrary-step-objects-to-represent-all-kinds-of-password-reset structure proposed in issue #120 is abandoned, in favor of a much more straightforward `password.reset.flow` structure, which only describes the most conventional kind of password reset, and more esoteric reset mechanisms (such as having a random password issued) going under *different structures altogether*, as described in [issue #127](https://github.com/opws/domainprofiles/issues/127).
+
+`password.reset.steps` itself [is reverted](https://github.com/opws/domainprofiles/issues/127#issuecomment-258586161): different concerns are now split into different sub-fields with more information under `password.reset.flow`. Expiration, for instance, is refactored as an `expire` field on any step that can influence expiration.
+
+## February 2017
+
+stuartpb designates this as his Project of the Month for February 2017.
+
+The project is moved out of the opensets organization and into a new dedicated "opws" organization, opws.org is registered, and the logo is drawn.
+
+This history document is created to track the major movements in the project so far.
