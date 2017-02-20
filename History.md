@@ -58,7 +58,7 @@ As this isn't a proper schema validation, it doesn't catch *all* incorrect uses 
 
 ## March 2015
 
-The `reviewed` field [is introduced](https://github.com/opws/domainprofiles/commit/f827dc71a6df03b1d808434b6f1c0386c6a3387e) (and quickly [extended to `reviewed.date`](https://github.com/opws/domainprofiles/commit/1f012eddf0e1f11a1bb7374fc2b8fc942120d9ba)).
+In light of how frustrating it was to deal with many different, inconsistently-authored, and increasingly out-of-date profiles, especailly in the face of increasingly-high standards for what a profile should contain, **the `reviewed` field [is introduced](https://github.com/opws/domainprofiles/commit/f827dc71a6df03b1d808434b6f1c0386c6a3387e)** (and quickly [extended to `reviewed.date`](https://github.com/opws/domainprofiles/commit/1f012eddf0e1f11a1bb7374fc2b8fc942120d9ba)).
 
 `password.reset.response` is split into an object containing `body` (the old value of the field) and `sender` (arguably the more useful information to record).
 
@@ -74,7 +74,9 @@ A first design for a planned API is laid out with [issue #13](https://github.com
 
 The awkward field `password.reset.token.reset`, and its accompanying stopgap documentation, [is removed](https://github.com/opws/domainprofiles/commit/15e799514878e4c5999bb4d82dc03d6835503962).
 
-[Issue #19](https://github.com/opws/domainprofiles/issues/19) is opened, calling for a review of all existing profiles. It turns out that this is really difficult, and it's still *far* from done.
+**[Issue #19](https://github.com/opws/domainprofiles/issues/19) is opened, calling for a review of all existing profiles.** The expectation is that reviewing profiles at a casual pace, one or two at a time in spare moments, will end up with all profiles being reviewed eventually, at which point a review date can be mandated for *all* profiles.
+
+The reality is that, by the beginning of February 2017, only 38 profiles will have a `reviewed.date` field, many of which were introduced *after* this issue was filed. [Skip ahead](#february-2017) if you want to know how that was resolved.
 
 Three more issues discussing prospective field extensions [are opened](https://github.com/opws/domainprofiles/issues?utf8=%E2%9C%93&q=is%3Aissue%20label%3A%22new%20fields%22%20created%3A2015-04).
 
