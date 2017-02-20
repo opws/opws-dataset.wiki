@@ -144,3 +144,7 @@ stuartpb designates this as his Project of the Month for February 2017.
 The project is moved out of the opensets organization and into a new dedicated "opws" organization, opws.org is registered, and the logo is drawn.
 
 This history document is created to track the major movements in the project so far.
+
+Every profile that has been written up to this point without a `reviewed.date` is scheduled to be reviewed over the course of February (portioned out to nor more than five a day), so that [the biggest blocking issue to the first numbered release](https://github.com/opws/domainprofiles/issues/19) can be resolved.
+
+**[A lot of stuff happens.](https://github.com/opws/domainprofiles/issues?utf8=%E2%9C%93&q=updated%3A2017-02)** More stuff than [all project activity prior to February 2016 combined](https://github.com/opws/domainprofiles/issues?utf8=%E2%9C%93&q=updated%3A%3C2017-02-01), in fact.
