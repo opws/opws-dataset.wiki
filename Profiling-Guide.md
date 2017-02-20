@@ -2,6 +2,12 @@ This is a guide toward putting together the most complete profile for a site pos
 
 The wording in this assumes you've already got a pretty good feel for what profiles normally look like by looking at the other YAML files in https://github.com/opensets/domainprofiles/tree/master/profiles - it's not a complete introduction to everything. When in doubt, [consult the canonical documentation](https://github.com/opensets/domainprofiles/blob/master/docs/fields.md), and look for examples in the existing profiles.
 
+## NOTE: A bunch of this stuff has changed
+
+See [the list of accepted schema changes since this guide was last updated](https://github.com/opws/domainprofiles/issues?q=label%3A%22schema+change%22+label%3Aaccepted+closed%3A%3E2016-04-25+sort%3Acreated-asc). There are also a lot of [new fields that have been added](https://github.com/opws/domainprofiles/issues?q=label%3A%22new+fields%22+label%3Aaccepted+closed%3A%3E2016-04-25+sort%3Acreated-asc), and, well... [read the History](https://github.com/opws/domainprofiles/wiki/History#may-2016).
+
+There's still value in a guide like this (https://github.com/opws/domainprofiles/issues/101 is tracking the need for one), but it requires a lot of revision to keep up with a moving target, and will need to be revised heavily for v0.1.0 (and, consequently, is unlikely to receive the work involved in revising it to any unstable point *before* v0.1.0).
+
 ## Getting started
 
 Go to the domain being profiled in an incognito window, along with https://github.com/opensets/domainprofiles/new/master/profiles for the domain profile, and sharklasers.com for creating on-the-fly email addresses.
